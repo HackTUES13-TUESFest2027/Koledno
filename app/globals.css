@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/*
+ * Цветовете са от коледните материали във Figma (плакат „Коледно парти“, банерите
+ * christmas_students / teachers). Контрастът е сметнат спрямо фона #240000.
+ * Компонентите ползват само тези токени, никога hex стойности.
+ */
+:root {
+  color-scheme: dark;
+
+  --k-bg: #240000; /* фонът на плаката */
+  --k-card: #33090a; /* малко по-светъл фон за карти */
+  --k-line: #5a1d1a; /* линии и рамки */
+  --k-fg: #ffffff; /* 19.5:1 */
+  --k-muted: #d9b3ad; /* второстепенен текст, 10.2:1 */
+  --k-green: #3ed548; /* зеленото от елхата, 10.1:1; текст върху него е тъмен */
+  --k-red: #ff5a52; /* червен акцент за текст, 6.4:1 */
+
+  /* Преливанията от Figma */
+  --k-grad-green: #3ed548;
+  --k-grad-red: #ff0000;
+  --k-gift-red: #ff0004;
+  --k-gift-green: #386641;
+  --k-px-green: #38a036; /* „Hack TUES 13“ на банерите */
+  --k-px-mid: #895b1f;
+  --k-px-red: #f20000;
+}
+
+@theme inline {
+  --color-background: var(--k-bg);
+  --color-card: var(--k-card);
+  --color-border: var(--k-line);
+  --color-foreground: var(--k-fg);
+  --color-muted-foreground: var(--k-muted);
+  --color-brand: var(--k-green);
+  --color-brand-foreground: var(--k-bg);
+  --color-brand-alt: var(--k-red);
+  --color-ring: var(--k-green);
+
+  --font-sans: var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: var(--font-llpixel), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Ефекти, които Tailwind няма като класове. */
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 60;
+    padding: 0.5rem 1rem;
+    background: var(--color-brand);
+    color: var(--color-brand-foreground);
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* „Hack TUES 13“ в преливане зелено → червено, както на банерите. */
+  .pixel-gradient {
+    background: linear-gradient(90deg, var(--k-px-green), var(--k-px-mid) 50%, var(--k-px-red));
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Лентите на елхата пулсират като еквалайзер три пъти и спират (WCAG 2.2.2). */
+  .eq-bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .eq-bar {
+      animation: eq 1.4s ease-in-out 3 both;
+      animation-delay: var(--d, 0s);
+    }
+    .twinkle {
+      animation: twinkle 4s ease-in-out 1 both;
+    }
+  }
+
+  /* Стрелката на въпросите се върти, когато отговорът е отворен. */
+  details[open] > summary .chevron {
+    transform: rotate(45deg);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(var(--s, 0.6));
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    transform: rotate(0deg) scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(30deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Поява при скрол без JavaScript. Браузъри без scroll timelines просто показват съдържанието. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
