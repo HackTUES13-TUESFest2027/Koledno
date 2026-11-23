@@ -4,6 +4,9 @@ import { ImageResponse } from "next/og";
 import { sait } from "@/content/sait";
 import { CVETOVE } from "@/lib/cvetove";
 
+// Статично и при `output: "export"` (временното хостване на r630).
+export const dynamic = "force-static";
+
 // Картинката, която се показва при споделяне на линка. Прави се при build от текстовете в content/sait.ts.
 export const alt = `${sait.nachalo.zaglavie}: ${sait.nachalo.data}, ${sait.nachalo.chas}, ${sait.nachalo.miasto}`;
 export const size = { width: 1200, height: 630 };
@@ -11,6 +14,7 @@ export const contentType = "image/png";
 
 const exo2 = await readFile(join(process.cwd(), "app/og/Exo2-Bold.ttf"));
 const llpixel = await readFile(join(process.cwd(), "app/og/LLPixel.ttf"));
+const consoleNeue = await readFile(join(process.cwd(), "app/og/ClassicConsoleNeue.ttf"));
 
 const REDOVE = [2, 5, 9, 13, 17, 24, 28, 31, 5, 5];
 
@@ -67,8 +71,8 @@ export default function Image() {
           >
             {nachalo.nadZaglavie}
           </div>
-          <div style={{ fontFamily: "Exo 2", fontSize: 84, lineHeight: 1, marginTop: 16 }}>{nachalo.zaglavie}</div>
-          <div style={{ fontFamily: "Exo 2", fontSize: 40, marginTop: 36, color: CVETOVE.muted }}>
+          <div style={{ fontFamily: "Classic Console Neue", fontSize: 96, lineHeight: 1, marginTop: 16 }}>{nachalo.zaglavie}</div>
+          <div style={{ fontFamily: "Classic Console Neue", fontSize: 44, marginTop: 36, color: CVETOVE.muted }}>
             {`${nachalo.data} · ${nachalo.chas} · ${nachalo.miasto}`}
           </div>
         </div>
@@ -79,6 +83,7 @@ export default function Image() {
       fonts: [
         { name: "Exo 2", data: exo2, weight: 700, style: "normal" },
         { name: "LLPixel", data: llpixel, weight: 400, style: "normal" },
+        { name: "Classic Console Neue", data: consoleNeue, weight: 400, style: "normal" },
       ],
     },
   );

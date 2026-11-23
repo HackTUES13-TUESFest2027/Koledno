@@ -39,6 +39,8 @@
 
   --font-sans: var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
   --font-pixel: var(--font-llpixel), ui-monospace, monospace;
+  /* Classic Console Neue: пикселен, с кирилица. Заглавия, меню, дата и брояч. */
+  --font-console: var(--font-console-neue), ui-monospace, monospace;
 }
 
 @layer base {
@@ -86,6 +88,13 @@
     top: 1rem;
   }
 
+  /* Мрежата с плюсчета зад началото, като в дизайна. */
+  .mreja {
+    background-image: url("/ukrasa/mreja.svg");
+    background-size: 96px 96px;
+    background-position: center top;
+  }
+
   /* „Hack TUES 13“ в преливане зелено → червено, както на банерите. */
   .pixel-gradient {
     background: linear-gradient(90deg, var(--k-px-green), var(--k-px-mid) 50%, var(--k-px-red));
@@ -93,19 +102,16 @@
     color: transparent;
   }
 
-  /* Лентите на елхата пулсират като еквалайзер три пъти и спират (WCAG 2.2.2). */
-  .eq-bar {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-  }
   @media (prefers-reduced-motion: no-preference) {
-    .eq-bar {
-      animation: eq 1.4s ease-in-out 3 both;
-      animation-delay: var(--d, 0s);
-    }
     .twinkle {
       animation: twinkle 4s ease-in-out 1 both;
     }
+  }
+
+  /* Пикселният шрифт е рязък само без изглаждане на субпиксели. */
+  .font-console {
+    -webkit-font-smoothing: none;
+    font-smooth: never;
   }
 
   /* Стрелката на въпросите се върти, когато отговорът е отворен. */
@@ -114,16 +120,6 @@
   }
   summary::-webkit-details-marker {
     display: none;
-  }
-}
-
-@keyframes eq {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(var(--s, 0.6));
   }
 }
 
