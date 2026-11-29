@@ -6,10 +6,10 @@ import { ObratnoBroene } from "@/components/obratno-broene";
 import { Ukrasa } from "@/components/ukrasa";
 import { KartaInteraktivna } from "@/components/karta-interaktivna";
 
-// Редът е като в дизайна.
+// Редът следва страницата: „За партито“ е преди „Програма“.
 const MENU = [
-  { href: "#programa", text: sait.programa.zaglavie },
   { href: "#za-partito", text: sait.opisanie.zaglavie },
+  { href: "#programa", text: sait.programa.zaglavie },
   { href: "#pravila", text: sait.pravila.zaglavie },
   { href: "#karta", text: sait.karta.zaglavie },
   { href: "#vaprosi", text: sait.vaprosi.zaglavie },
