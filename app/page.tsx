@@ -1,10 +1,10 @@
-/* eslint-disable @next/next/no-img-element -- картата е SVG; next/image не оптимизира SVG. */
 import { sait } from "@/content/sait";
 import { chetiKarta } from "@/lib/karta";
 import { Elha } from "@/components/elha";
-import { RegistraciaButoni } from "@/components/registracia";
+import { RegistraciaMenu } from "@/components/registracia";
 import { ObratnoBroene } from "@/components/obratno-broene";
 import { Ukrasa } from "@/components/ukrasa";
+import { KartaInteraktivna } from "@/components/karta-interaktivna";
 
 // Редът е като в дизайна.
 const MENU = [
@@ -16,12 +16,13 @@ const MENU = [
 ];
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
-const pill =
-  "inline-flex items-center gap-2 rounded-lg border-2 border-muted-foreground px-2 py-1 font-console text-xl leading-none text-foreground sm:text-2xl lg:text-3xl";
+const etiket =
+  "inline-flex items-center gap-2 rounded-[0.25rem] border-2 border-muted-foreground px-2 py-0.5 font-console text-lg leading-none text-muted-foreground sm:text-2xl";
+const pill = "inline-flex items-center gap-3 font-console text-2xl leading-none text-muted-foreground sm:text-3xl lg:text-4xl";
 
 export default function Home() {
   const karta = chetiKarta();
-  const { nachalo, registracia, opisanie, programa, pravila, vaprosi, dolu } = sait;
+  const { nachalo, registracia, opisanie, programa, pravila, sankcii, vaprosi, dolu } = sait;
   // България е на UTC+2 през декември.
   const zapochva = `${nachalo.dataMashinno}T${nachalo.chas}:00+02:00`;
 
@@ -46,7 +47,7 @@ export default function Home() {
                 <li key={m.href}>
                   <a
                     href={m.href}
-                    className="font-console rounded-md px-2 py-2 text-lg text-muted-foreground hover:text-foreground lg:text-xl"
+                    className="font-console rounded-md px-2 py-2 text-lg text-muted-foreground hover:text-foreground lg:text-2xl"
                   >
                     {m.text}
                   </a>
@@ -56,12 +57,7 @@ export default function Home() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href="#registracia"
-              className="font-console inline-flex min-h-11 items-center rounded-lg border-2 border-muted-foreground px-3 text-base text-foreground hover:border-brand hover:text-brand"
-            >
-              {registracia.zaglavie}
-            </a>
+            <RegistraciaMenu zaglavie={registracia.zaglavie} butoni={registracia.butoni} />
             {/* Менюто на телефон работи и без JavaScript. */}
             <details className="relative md:hidden">
               <summary className="font-console flex min-h-11 cursor-pointer list-none items-center rounded-lg border-2 border-border px-3 text-base">
@@ -148,24 +144,81 @@ export default function Home() {
           </div>
         </section>
 
-        <Sekcia id="za-partito" zaglavie={opisanie.zaglavie}>
-          <div className="max-w-prose space-y-4 text-lg leading-relaxed">
-            {opisanie.abzaci.map((a, i) => (
-              <p key={i}>{a}</p>
-            ))}
+        {/* „За партито“: снимка от партито с тъмен слой отгоре и карти на стъпала. */}
+        <section id="za-partito" aria-labelledby="za-partito-z" className="relative overflow-hidden border-b">
+          {opisanie.snimka ? (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${opisanie.snimka})` }}
+            />
+          ) : null}
+          <div aria-hidden="true" className="absolute inset-0 bg-[var(--k-zatamniavane)]" />
+          <div className={`${wrap} reveal relative py-16 sm:py-20`}>
+            <h2 id="za-partito-z" className="font-console relative text-5xl sm:text-6xl lg:ml-6">
+              <Ukrasa ime="zvezda" className="twinkle absolute -left-2 top-12 hidden w-16 lg:-left-20 lg:top-8 lg:block" />
+              {opisanie.zaglavie}
+            </h2>
+            <div className="mt-10 grid items-start gap-8 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-0">
+              {opisanie.abzaci.map((a, i) => {
+                const posleden = i === opisanie.abzaci.length - 1;
+                return (
+                  <div
+                    key={i}
+                    className={`relative flex min-h-48 w-full max-w-[26.5rem] flex-col justify-between gap-6 rounded-2xl border-4 border-muted-foreground bg-background p-6 ${
+                      i % 2 === 1 ? "lg:mt-52" : "lg:justify-self-end lg:mr-6"
+                    }`}
+                  >
+                    <p className="text-lg leading-relaxed">{a}</p>
+                    {posleden ? (
+                      <a
+                        href="#programa"
+                        className="font-console inline-flex min-h-11 items-center self-start rounded-xl border-4 border-buton-green-ramka bg-buton-green px-3 text-base text-foreground hover:bg-lenta-red hover:border-nomer-red"
+                      >
+                        {opisanie.butonProgramata}
+                      </a>
+                    ) : null}
+                    {i % 2 === 1 ? (
+                      <Ukrasa ime="zvezda" className="twinkle pointer-events-none absolute -right-16 -top-12 hidden w-16 lg:block" />
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </Sekcia>
+        </section>
 
         <Sekcia id="programa" zaglavie={programa.zaglavie}>
           {programa.redove.length ? (
-            <ol className="max-w-2xl divide-y rounded-xl border bg-card">
+            <ol className="mx-auto flex max-w-[44rem] flex-col gap-12">
               {programa.redove.map((r, i) => (
-                <li key={i} className="grid grid-cols-[5rem_1fr] gap-4 px-5 py-4 sm:grid-cols-[6rem_1fr]">
-                  <span className="font-semibold tabular-nums text-brand">{r.chas}</span>
-                  <div>
-                    <p className="font-semibold">{r.zaglavie}</p>
-                    {"opisanie" in r && r.opisanie ? <p className="mt-1 text-muted-foreground">{r.opisanie}</p> : null}
+                <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-4 sm:grid-cols-[3rem_1fr] sm:gap-12">
+                  <div aria-hidden="true" className="flex flex-col items-center gap-3">
+                    <Ukrasa ime="zvezda" className="w-9 shrink-0 sm:w-12" />
+                    <div className="liniia-programa w-1.5 flex-1 rounded-full" />
                   </div>
+                  <article
+                    className={`min-h-56 rounded-xl bg-karta p-6 sm:p-10 ${i % 2 === 0 ? "lenta-red" : "lenta-green"}`}
+                  >
+                    <h3 className="font-console text-3xl leading-none sm:text-5xl">{r.zaglavie}</h3>
+                    <ul className="mt-3 flex flex-wrap gap-3">
+                      {"miasto" in r && r.miasto ? (
+                        <li className={etiket}>
+                          <IkonaMiasto />
+                          <span className="sr-only">Място: </span>
+                          {r.miasto}
+                        </li>
+                      ) : null}
+                      <li className={etiket}>
+                        <IkonaChasovnik />
+                        <span className="sr-only">Час: </span>
+                        {r.chas}
+                      </li>
+                    </ul>
+                    {"opisanie" in r && r.opisanie ? (
+                      <p className="mt-4 text-lg leading-snug text-opisanie sm:text-2xl">{r.opisanie}</p>
+                    ) : null}
+                  </article>
                 </li>
               ))}
             </ol>
@@ -174,42 +227,27 @@ export default function Home() {
           )}
         </Sekcia>
 
-        <Sekcia id="pravila" zaglavie={pravila.zaglavie}>
-          {pravila.spisak.length ? (
-            <ol className="max-w-prose space-y-4">
-              {pravila.spisak.map((p, i) => (
-                <li key={i} className="flex gap-4 text-lg leading-relaxed">
-                  <span className="font-pixel text-xl leading-7 text-brand-alt" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <Prazno>Правилата ще бъдат публикувани скоро.</Prazno>
-          )}
+        <Sekcia id="pravila" zaglavie={pravila.zaglavie} bezLiniia>
+          <Ukrasa ime="zvezda" className="twinkle pointer-events-none absolute right-[12%] top-12 hidden w-24 lg:block" />
+          <Ukrasa ime="zvezda-2" className="twinkle pointer-events-none absolute right-[6%] top-36 hidden w-32 lg:block" />
+          <Spisak spisak={pravila.spisak} cviat="red" prazno="Правилата ще бъдат публикувани скоро." />
+        </Sekcia>
+
+        <Sekcia id="sankcii" zaglavie={sankcii.zaglavie}>
+          {/* Подаръците стоят в празното място вляво от списъка и се показват само когато има място за тях. */}
+          <div className="relative mx-auto max-w-[42rem]">
+            <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-full mr-8 hidden w-max items-end gap-3 xl:flex">
+              <Ukrasa ime="podarak" className="w-24" />
+              <Ukrasa ime="podarak" className="w-14" />
+            </div>
+            <Spisak spisak={sankcii.spisak} cviat="green" prazno="Санкциите ще бъдат публикувани скоро." />
+          </div>
         </Sekcia>
 
         <Sekcia id="karta" zaglavie={sait.karta.zaglavie}>
           <p className="max-w-prose text-lg leading-relaxed">{sait.karta.tekst}</p>
           {karta ? (
-            <figure className="mt-6">
-              <a href={karta.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border bg-card">
-                <img
-                  src={karta.src}
-                  alt={sait.karta.alt}
-                  width={karta.width}
-                  height={karta.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full"
-                />
-              </a>
-              <figcaption className="mt-3 text-sm text-muted-foreground">
-                Натисни картата, за да я отвориш в цял размер.
-              </figcaption>
-            </figure>
+            <KartaInteraktivna src={karta.src} alt={sait.karta.alt} width={karta.width} height={karta.height} />
           ) : (
             <Prazno className="mt-6">Картата ще бъде добавена скоро.</Prazno>
           )}
@@ -227,7 +265,7 @@ export default function Home() {
 
         <Sekcia id="vaprosi" zaglavie={vaprosi.zaglavie}>
           {vaprosi.spisak.length ? (
-            <div className="max-w-2xl divide-y rounded-xl border bg-card">
+            <div className="mx-auto max-w-2xl divide-y rounded-xl border bg-card">
               {vaprosi.spisak.map((v, i) => (
                 <details key={i} className="group">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg font-semibold">
@@ -247,11 +285,6 @@ export default function Home() {
           ) : (
             <Prazno>Все още няма въпроси.</Prazno>
           )}
-        </Sekcia>
-
-        <Sekcia id="registracia" zaglavie={registracia.zaglavie}>
-          <p className="max-w-prose text-lg leading-relaxed">{registracia.tekst}</p>
-          <RegistraciaButoni butoni={registracia.butoni} className="mt-6" />
         </Sekcia>
       </main>
 
@@ -274,17 +307,48 @@ export default function Home() {
   );
 }
 
-function Sekcia({ id, zaglavie, children }: { id: string; zaglavie: string; children: React.ReactNode }) {
+function Sekcia({
+  id,
+  zaglavie,
+  children,
+  bezLiniia,
+}: {
+  id: string;
+  zaglavie: string;
+  children: React.ReactNode;
+  bezLiniia?: boolean;
+}) {
   return (
-    <section id={id} aria-labelledby={`${id}-z`} className="border-b py-16 sm:py-20">
-      <div className={`${wrap} reveal`}>
-        <h2 id={`${id}-z`} className="font-console mb-8 flex items-center gap-3 text-4xl sm:text-5xl">
-          <Ukrasa ime="zvezda" className="w-8 shrink-0 sm:w-9" />
+    <section id={id} aria-labelledby={`${id}-z`} className={`mreja relative overflow-hidden py-16 sm:py-20 ${bezLiniia ? "" : "border-b"}`}>
+      <div className={`${wrap} reveal relative`}>
+        <h2 id={`${id}-z`} className="font-console mb-10 text-center text-5xl sm:text-6xl lg:text-7xl">
           {zaglavie}
         </h2>
         {children}
       </div>
     </section>
+  );
+}
+
+/** Номерирани карти за правилата (червени) и санкциите (зелени). */
+function Spisak({ spisak, cviat, prazno }: { spisak: string[]; cviat: "red" | "green"; prazno: string }) {
+  if (!spisak.length) return <Prazno>{prazno}</Prazno>;
+  return (
+    <ol className="mx-auto flex max-w-[42rem] flex-col gap-8">
+      {spisak.map((t, i) => (
+        <li
+          key={i}
+          className={`font-console flex gap-4 rounded-2xl bg-karta p-6 text-xl leading-snug sm:p-8 sm:text-2xl ${
+            cviat === "red" ? "lenta-red" : "lenta-green"
+          }`}
+        >
+          <span aria-hidden="true" className={cviat === "red" ? "text-nomer-red" : "text-nomer-green"}>
+            {i + 1}.
+          </span>
+          <span>{t}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -314,6 +378,15 @@ function IkonaKalendar() {
     <svg viewBox="0 0 24 24" className="size-[0.9em] shrink-0" aria-hidden="true" focusable="false">
       <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
       <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IkonaChasovnik() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[0.9em] shrink-0" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2.2" />
+      <path d="M12 7v5l3 2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }

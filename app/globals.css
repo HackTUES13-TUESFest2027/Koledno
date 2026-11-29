@@ -24,6 +24,20 @@
   --k-px-green: #38a036; /* „Hack TUES 13“ на банерите */
   --k-px-mid: #895b1f;
   --k-px-red: #f20000;
+
+  /* Картите от новия дизайн (програма, правила, санкции). Контраст спрямо #360404. */
+  --k-karta: #360404;
+  --k-karta-fon: #1e0204; /* фонът на public/karta.svg, за да няма ленти около картата */
+  --k-lenta-red: #9c1908; /* лентата под картата */
+  --k-lenta-green: #306420;
+  --k-nomer-red: #ed5743; /* 5.1:1 */
+  --k-nomer-green: #81d767; /* 10.1:1 */
+  --k-opisanie: #917f7f; /* 4.7:1 */
+  --k-buton-green: #306420; /* „Виж Програмата“, бял текст 7.1:1 */
+  --k-buton-green-ramka: #4d9c53;
+  --k-zatamniavane: rgb(36 0 0 / 0.75); /* слоят върху снимката в „За партито“ */
+  --k-liniia-gore: #147827; /* линията до точките от програмата */
+  --k-liniia-dolu: #ff0004;
 }
 
 @theme inline {
@@ -36,6 +50,15 @@
   --color-brand-foreground: var(--k-bg);
   --color-brand-alt: var(--k-red);
   --color-ring: var(--k-green);
+  --color-karta: var(--k-karta);
+  --color-karta-fon: var(--k-karta-fon);
+  --color-lenta-red: var(--k-lenta-red);
+  --color-lenta-green: var(--k-lenta-green);
+  --color-nomer-red: var(--k-nomer-red);
+  --color-nomer-green: var(--k-nomer-green);
+  --color-opisanie: var(--k-opisanie);
+  --color-buton-green: var(--k-buton-green);
+  --color-buton-green-ramka: var(--k-buton-green-ramka);
 
   --font-sans: var(--font-exo2), ui-sans-serif, system-ui, sans-serif;
   --font-pixel: var(--font-llpixel), ui-monospace, monospace;
@@ -106,6 +129,19 @@
     .twinkle {
       animation: twinkle 4s ease-in-out 1 both;
     }
+  }
+
+  /* Карта с цветна лента отдолу, като в дизайна. */
+  .lenta-red {
+    box-shadow: 0 0.6rem 0 0 var(--k-lenta-red);
+  }
+  .lenta-green {
+    box-shadow: 0 0.6rem 0 0 var(--k-lenta-green);
+  }
+
+  /* Линията до всяка точка от програмата: зелено горе, червено долу. */
+  .liniia-programa {
+    background: linear-gradient(to bottom, var(--k-liniia-gore), var(--k-liniia-dolu));
   }
 
   /* Пикселният шрифт е рязък само без изглаждане на субпиксели. */
