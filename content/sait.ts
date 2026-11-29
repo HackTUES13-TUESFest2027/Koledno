@@ -72,7 +72,7 @@ export const sait = {
     zaglavie: "Програма",
     redove: [
       { zaglavie: "Регистрация", chas: "17:00 – 18:30", miasto: "Пред входа", opisanie: "Регистрацията е отворена до 18:30, ако закъснееш." },
-      { zaglavie: "Храна, АЗ ТУЕС и базар", chas: "17:00 – 21:00", miasto: "Коридора", opisanie: "Food corner, щанд на АЗ ТУЕС и базар през цялата вечер." },
+      { zaglavie: "Храна, АЗТУЕС и базар", chas: "17:00 – 21:00", miasto: "Коридора", opisanie: "Food corner, щанд на АЗТУЕС и базар през цялата вечер." },
       { zaglavie: "Откриване", chas: "17:15 – 18:00", miasto: "Салон", opisanie: "Откриване, речи и обявяване на treasure hunt и photo rush." },
       { zaglavie: "Treasure hunt и photo rush", chas: "от 18:00", miasto: "Из училището", opisanie: "Photo rush трае 30 минути. Подаръците от игрите се раздават на закриването." },
       { zaglavie: "Коледни филми", chas: "от 18:00", miasto: "Стаи 13, 14, 15", opisanie: "Ice Age в стая 13, Home Alone в стая 14 и Taxi в стая 15." },
