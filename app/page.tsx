@@ -1,4 +1,4 @@
-import { sait } from "@/content/sait";
+import { sait, type ProgramaRed } from "@/content/sait";
 import { chetiKarta } from "@/lib/karta";
 import { Elha } from "@/components/elha";
 import { RegistraciaMenu } from "@/components/registracia";
@@ -191,18 +191,18 @@ export default function Home() {
         <Sekcia id="programa" zaglavie={programa.zaglavie}>
           {programa.redove.length ? (
             <ol className="mx-auto flex max-w-[44rem] flex-col gap-12">
-              {programa.redove.map((r, i) => (
+              {(programa.redove as ProgramaRed[]).map((r, i) => (
                 <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-4 sm:grid-cols-[3rem_1fr] sm:gap-12">
                   <div aria-hidden="true" className="flex flex-col items-center gap-3">
                     <Ukrasa ime="zvezda" className="w-9 shrink-0 sm:w-12" />
                     <div className="liniia-programa w-1.5 flex-1 rounded-full" />
                   </div>
                   <article
-                    className={`min-h-56 rounded-xl bg-karta p-6 sm:p-10 ${i % 2 === 0 ? "lenta-red" : "lenta-green"}`}
+                    className={`rounded-xl bg-karta p-6 sm:p-10 ${r.opisanie ? "min-h-56" : ""} ${i % 2 === 0 ? "lenta-red" : "lenta-green"}`}
                   >
                     <h3 className="font-console text-3xl leading-none sm:text-5xl">{r.zaglavie}</h3>
                     <ul className="mt-3 flex flex-wrap gap-3">
-                      {"miasto" in r && r.miasto ? (
+                      {r.miasto ? (
                         <li className={etiket}>
                           <IkonaMiasto />
                           <span className="sr-only">Място: </span>
@@ -215,7 +215,7 @@ export default function Home() {
                         {r.chas}
                       </li>
                     </ul>
-                    {"opisanie" in r && r.opisanie ? (
+                    {r.opisanie ? (
                       <p className="mt-4 text-lg leading-snug text-opisanie sm:text-2xl">{r.opisanie}</p>
                     ) : null}
                   </article>
