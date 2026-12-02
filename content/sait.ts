@@ -42,8 +42,8 @@ export const sait = {
     zaglavie: "Регистрация",
     butoni: [
       { etiket: "Ученици", link: "https://forms.gle/ciRjqRRHQtkci8tJ7" },
-      { etiket: "Преподаватели", link: "https://forms.gle/ciRjqRRHQtkci8tJ7" },
-      { etiket: "Завършили", link: "https://forms.gle/ciRjqRRHQtkci8tJ7" },
+      { etiket: "Преподаватели", link: "https://docs.google.com/forms/d/e/1FAIpQLSf1EwHCwJBI7oq9EuYTxJ7rdaAM3VFmNkoqWYg-PN4W_EP1Fg/viewform?usp=dialog" },
+      { etiket: "Завършили", link: "https://docs.google.com/forms/d/e/1FAIpQLSfgS_2ZRR9PR5Brb4Xx9ufC0_6Dg-Ja7C-11Bs-jAom0rSoqw/viewform?usp=dialog" },
     ] satisfies Registracia[],
   },
 
