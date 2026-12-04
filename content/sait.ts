@@ -72,9 +72,9 @@ export const sait = {
     zaglavie: "Програма",
     redove: [
       { zaglavie: "Откриване", chas: "17:15", miasto: "Салон" },
-      { zaglavie: "Начало treasure hunt", chas: "18:00", miasto: "Из училището" },
-      { zaglavie: "Начало photo rush", chas: "18:00", miasto: "Из училището" },
-      { zaglavie: "Taxi", chas: "18:00", miasto: "Стая 15" },
+      { zaglavie: "Начало на treasure hunt", chas: "18:00", miasto: "Из училището" },
+      { zaglavie: "Начало на photo rush", chas: "18:00", miasto: "Из училището" },
+      { zaglavie: "Гледане на Taxi филма", chas: "18:00", miasto: "Стая 15" },
       { zaglavie: "Ice Age", chas: "18:00", miasto: "Стая 13" },
       { zaglavie: "Home Alone", chas: "18:00", miasto: "Стая 14" },
       { zaglavie: "Семейни войни", chas: "18:30", miasto: "Стая 19" },

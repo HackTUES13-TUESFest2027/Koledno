@@ -191,34 +191,43 @@ export default function Home() {
         <Sekcia id="programa" zaglavie={programa.zaglavie}>
           {programa.redove.length ? (
             <ol className="mx-auto flex max-w-[44rem] flex-col gap-12">
-              {(programa.redove as ProgramaRed[]).map((r, i) => (
-                <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-4 sm:grid-cols-[3rem_1fr] sm:gap-12">
+              {poChas(programa.redove as ProgramaRed[]).map((grupa, i) => (
+                <li key={grupa.chas} className="grid grid-cols-[2.25rem_1fr] gap-4 sm:grid-cols-[3rem_1fr] sm:gap-12">
                   <div aria-hidden="true" className="flex flex-col items-center gap-3">
                     <Ukrasa ime="zvezda" className="w-9 shrink-0 sm:w-12" />
                     <div className="liniia-programa w-1.5 flex-1 rounded-full" />
                   </div>
-                  <article
-                    className={`rounded-xl bg-karta p-6 sm:p-10 ${r.opisanie ? "min-h-56" : ""} ${i % 2 === 0 ? "lenta-red" : "lenta-green"}`}
-                  >
-                    <h3 className="font-console text-3xl leading-none sm:text-5xl">{r.zaglavie}</h3>
-                    <ul className="mt-3 flex flex-wrap gap-3">
-                      {r.miasto ? (
-                        <li className={etiket}>
-                          <IkonaMiasto />
-                          <span className="sr-only">Място: </span>
-                          {r.miasto}
+                  {/* Нещата, които вървят по едно и също време, са едно до друго. */}
+                  <ul className={grupa.redove.length > 1 ? "grid gap-4 sm:grid-cols-2" : "grid"}>
+                    {grupa.redove.map((r, j) => {
+                      const malka = grupa.redove.length > 1;
+                      return (
+                        <li
+                          key={j}
+                          className={`rounded-xl bg-karta ${malka ? "p-5 sm:p-6" : "p-6 sm:p-10"} ${r.opisanie && !malka ? "min-h-56" : ""} ${(i + j) % 2 === 0 ? "lenta-red" : "lenta-green"}`}
+                        >
+                          <h3 className={`font-console leading-none ${malka ? "text-2xl sm:text-3xl" : "text-3xl sm:text-5xl"}`}>{r.zaglavie}</h3>
+                          <ul className="mt-3 flex flex-wrap gap-3">
+                            {r.miasto ? (
+                              <li className={etiket}>
+                                <IkonaMiasto />
+                                <span className="sr-only">Място: </span>
+                                {r.miasto}
+                              </li>
+                            ) : null}
+                            <li className={etiket}>
+                              <IkonaChasovnik />
+                              <span className="sr-only">Час: </span>
+                              {r.chas}
+                            </li>
+                          </ul>
+                          {r.opisanie ? (
+                            <p className="mt-4 text-lg leading-snug text-opisanie sm:text-2xl">{r.opisanie}</p>
+                          ) : null}
                         </li>
-                      ) : null}
-                      <li className={etiket}>
-                        <IkonaChasovnik />
-                        <span className="sr-only">Час: </span>
-                        {r.chas}
-                      </li>
-                    </ul>
-                    {r.opisanie ? (
-                      <p className="mt-4 text-lg leading-snug text-opisanie sm:text-2xl">{r.opisanie}</p>
-                    ) : null}
-                  </article>
+                      );
+                    })}
+                  </ul>
                 </li>
               ))}
             </ol>
@@ -389,4 +398,15 @@ function IkonaChasovnik() {
       <path d="M12 7v5l3 2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
+}
+
+/** Събира поредните точки с еднакъв час в една група, за да стоят на един ред. */
+function poChas(redove: ProgramaRed[]) {
+  const grupi: { chas: string; redove: ProgramaRed[] }[] = [];
+  for (const r of redove) {
+    const posledna = grupi.at(-1);
+    if (posledna?.chas === r.chas) posledna.redove.push(r);
+    else grupi.push({ chas: r.chas, redove: [r] });
+  }
+  return grupi;
 }
