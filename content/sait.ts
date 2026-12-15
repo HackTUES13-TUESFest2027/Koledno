@@ -77,10 +77,15 @@ export const sait = {
       { zaglavie: "Гледане на филм - Taxi", chas: "18:00", miasto: "Стая 15" },
       { zaglavie: "Гледане на филм - Ice Age", chas: "18:00", miasto: "Стая 13" },
       { zaglavie: "Гледане на филм - Home Alone", chas: "18:00", miasto: "Стая 14" },
-      { zaglavie: "Семейни войни", chas: "18:30", miasto: "Стая 19" },
+      {
+        zaglavie: "Семейни войни",
+        chas: "18:30",
+        miasto: "Стая 19",
+        opisanie: "Състезателна игра по модела на телевизионното предаване.",
+      },
       { zaglavie: "Караоке", chas: "18:30", miasto: "Салон" },
       { zaglavie: "Nerf battle", chas: "19:00", miasto: "Двора" },
-      { zaglavie: "Закриване", chas: "19:50", miasto: "Салон" },
+      { zaglavie: "Специална игра и награждаване", chas: "19:50", miasto: "Салон" },
     ] satisfies ProgramaRed[],
   },
 
@@ -161,7 +166,7 @@ export const sait = {
       {
         vapros: "Какви награди ще има?",
         otgovor: [
-          "За най-добър костюм, както и подаръци от treasure hunt и photo rush. Раздават се на закриването.",
+          "За най-добър костюм, както и подаръци от treasure hunt и photo rush. Раздават се на награждаването.",
         ],
       },
       {
