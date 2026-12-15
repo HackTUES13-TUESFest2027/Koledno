@@ -13,7 +13,15 @@
  */
 
 export type Vapros = { vapros: string; otgovor: string[] };
-export type ProgramaRed = { zaglavie: string; chas: string; miasto?: string; opisanie?: string };
+/** `link` и `linkTekst` (по желание) слагат бутон в картата, напр. към форма за записване. */
+export type ProgramaRed = {
+  zaglavie: string;
+  chas: string;
+  miasto?: string;
+  opisanie?: string;
+  link?: string;
+  linkTekst?: string;
+};
 export type Registracia = { etiket: string; link: string };
 
 export const sait = {
@@ -52,7 +60,7 @@ export const sait = {
     zaglavie: "За партито",
     abzaci: [
       "Коледното парти е на 19 декември (събота) от 17:00 до 21:00 в сградата на ТУЕС. То е само за настоящи и завършили ТУЕС-ари, за преподавателите и служителите.",
-      "DJ и танци в салона, караоке, treasure hunt, photo rush, семейни войни, коледни филми, настолни игри и Nerf battle на двора. Ще има food corner, щанд на АЗТУЕС с мърч и благотворителен коледен базар, а за най-добър костюм – награда.",
+      "DJ и танци в салона, караоке, treasure hunt, photo rush, TUES войни, коледни филми, настолни игри и Nerf battle на двора. Ще има food corner, щанд на АЗТУЕС с мърч и благотворителен коледен базар, а за най-добър костюм – награда.",
     ],
     butonProgramata: "Виж Програмата",
     /**
@@ -78,10 +86,12 @@ export const sait = {
       { zaglavie: "Гледане на филм - Ice Age", chas: "18:00", miasto: "Стая 13" },
       { zaglavie: "Гледане на филм - Home Alone", chas: "18:00", miasto: "Стая 14" },
       {
-        zaglavie: "Семейни войни",
+        zaglavie: "TUES войни",
         chas: "18:30",
         miasto: "Стая 19",
         opisanie: "Състезателна игра по модела на телевизионното предаване.",
+        link: "https://forms.gle/RgbSVDCGg9fYXmnL8",
+        linkTekst: "Запиши се",
       },
       { zaglavie: "Караоке", chas: "18:30", miasto: "Салон" },
       { zaglavie: "Nerf battle", chas: "19:00", miasto: "Двора" },
@@ -133,7 +143,7 @@ export const sait = {
     zaglavie: "Карта",
     tekst: "Как са разпределени залите по време на партито.",
     /** Описание на картата за хора, които не виждат изображението. */
-    alt: "Карта на залите за коледното парти: Салон, коледни филми в стаи 13, 14 и 15, семейни войни в стая 19, настолни игри, храна, АЗТУЕС, базар, Nerf battle на двора, вход и регистрация.",
+    alt: "Карта на залите за коледното парти: Салон, коледни филми в стаи 13, 14 и 15, TUES войни в стая 19, настолни игри, храна, АЗТУЕС, базар, Nerf battle на двора, вход и регистрация.",
     /** По желание: линк към Google Maps. Остави "", ако не трябва. */
     googleMaps: "",
   },

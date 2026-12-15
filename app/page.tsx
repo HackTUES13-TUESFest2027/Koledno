@@ -224,6 +224,18 @@ export default function Home() {
                           {r.opisanie ? (
                             <p className="mt-4 text-lg leading-snug text-opisanie sm:text-2xl">{r.opisanie}</p>
                           ) : null}
+                          {r.link ? (
+                            <a
+                              href={r.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-console mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border-4 border-buton-green-ramka bg-buton-green px-3 text-base text-foreground hover:border-nomer-red hover:bg-lenta-red"
+                            >
+                              {r.linkTekst || "Запиши се"}
+                              <span className="sr-only"> за {r.zaglavie} (отваря Google форма в нов раздел)</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          ) : null}
                         </li>
                       );
                     })}
