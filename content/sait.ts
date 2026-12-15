@@ -186,6 +186,17 @@ export const sait = {
     ] satisfies Vapros[],
   },
 
+  /**
+   * Благодарността накрая на страницата. Логото е public/digger-video.svg (бяло, от сайта на HT12).
+   * Сложи zaglavie: "", за да изчезне цялата секция.
+   */
+  blagodarnost: {
+    zaglavie: "Благодарим за съдействието на DIGGER VIDEO!",
+    ime: "DIGGER VIDEO",
+    tekst: "Екип от доброволци, който се занимава с видеозаснемане на събития, конференции, театрални постановки и много други.",
+    link: "https://diggervideo.com/",
+  },
+
   /** Долната част на страницата. */
   dolu: {
     tekst: "Hack TUES 13",

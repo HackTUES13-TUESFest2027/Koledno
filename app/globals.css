@@ -139,6 +139,11 @@
     box-shadow: 0 0.6rem 0 0 var(--k-lenta-green);
   }
 
+  /* Картата-подарък в благодарността: зелената кутия се подава отзад, горе вдясно. */
+  .podarak-karta {
+    box-shadow: 0.9rem -0.5rem 0 0 var(--k-lenta-green);
+  }
+
   /* Линията до всяка точка от програмата: зелено горе, червено долу. */
   .liniia-programa {
     background: linear-gradient(to bottom, var(--k-liniia-gore), var(--k-liniia-dolu));

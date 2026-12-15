@@ -22,7 +22,7 @@ const pill = "inline-flex items-center gap-3 font-console text-2xl leading-none 
 
 export default function Home() {
   const karta = chetiKarta();
-  const { nachalo, registracia, opisanie, programa, pravila, sankcii, vaprosi, dolu } = sait;
+  const { nachalo, registracia, opisanie, programa, pravila, sankcii, vaprosi, blagodarnost, dolu } = sait;
   // България е на UTC+2 през декември.
   const zapochva = `${nachalo.dataMashinno}T${nachalo.chas}:00+02:00`;
 
@@ -295,6 +295,42 @@ export default function Home() {
             <Prazno>Все още няма въпроси.</Prazno>
           )}
         </Sekcia>
+
+        {blagodarnost.zaglavie ? (
+          <Sekcia
+            id="blagodarnost"
+            zaglavie={blagodarnost.zaglavie}
+            zaglavieClass="text-3xl leading-tight sm:text-4xl lg:text-5xl"
+          >
+            <div aria-hidden="true">
+              <Ukrasa ime="zvezda" className="twinkle pointer-events-none absolute left-[4%] top-28 hidden w-20 lg:block" />
+              <Ukrasa ime="zvezda-2" className="twinkle pointer-events-none absolute left-[1%] top-52 hidden w-10 lg:block" />
+            </div>
+            <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-10 pb-6 sm:flex-row sm:items-end sm:justify-center sm:gap-6">
+              {/* Сянката под логото и подаръка. */}
+              <div aria-hidden="true" className="absolute inset-x-[4%] bottom-0 hidden h-20 rounded-[50%] bg-karta-fon sm:block" />
+              <a
+                href={blagodarnost.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative block w-64 shrink-0 transition-transform hover:-translate-y-1 sm:w-72"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- SVG лого; next/image не оптимизира SVG. */}
+                <img src="/digger-video.svg" alt={blagodarnost.ime} width={1010} height={680} className="w-full" />
+              </a>
+              <div className="relative mt-14 w-full max-w-xs sm:mb-4 sm:w-64">
+                <Pandelka className="absolute bottom-full left-1/2 -mb-1 w-32 -translate-x-1/2 text-border" />
+                <p className="podarak-karta relative rounded-xl pb-10 sm:min-h-56 sm:pb-5 border-4 border-border bg-karta p-5 font-console text-lg leading-snug text-muted-foreground">
+                  {blagodarnost.tekst}
+                </p>
+                <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 -right-4 flex items-end sm:-right-24">
+                  <Ukrasa ime="podarak" className="relative z-10 w-12 sm:w-14" />
+                  <Ukrasa ime="podarak" className="-ml-2 mb-4 w-16 sm:w-20" />
+                </div>
+              </div>
+            </div>
+          </Sekcia>
+        ) : null}
       </main>
 
       <footer className="border-t">
@@ -321,16 +357,18 @@ function Sekcia({
   zaglavie,
   children,
   bezLiniia,
+  zaglavieClass = "text-5xl sm:text-6xl lg:text-7xl",
 }: {
   id: string;
   zaglavie: string;
   children: React.ReactNode;
   bezLiniia?: boolean;
+  zaglavieClass?: string;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-z`} className={`mreja relative overflow-hidden py-16 sm:py-20 ${bezLiniia ? "" : "border-b"}`}>
       <div className={`${wrap} reveal relative`}>
-        <h2 id={`${id}-z`} className="font-console mb-10 text-center text-5xl sm:text-6xl lg:text-7xl">
+        <h2 id={`${id}-z`} className={`font-console mb-10 text-center ${zaglavieClass}`}>
           {zaglavie}
         </h2>
         {children}
@@ -364,6 +402,19 @@ function Spisak({ spisak, cviat, prazno }: { spisak: string[]; cviat: "red" | "g
 function Prazno({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <p className={`rounded-xl border border-dashed p-6 text-muted-foreground ${className ?? ""}`}>{children}</p>
+  );
+}
+
+/** Панделката над картата-подарък в благодарността. Рисува се с текущия цвят на текста. */
+function Pandelka({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 128 56" className={className} aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M64 50C52 26 22 4 12 14S28 46 64 50Z" />
+        <path d="M64 50C76 26 106 4 116 14S100 46 64 50Z" />
+        <path d="M64 50l-14 4M64 50l14 4" />
+      </g>
+    </svg>
   );
 }
 
