@@ -95,8 +95,7 @@ export const sait = {
       },
       { zaglavie: "Караоке", chas: "18:30", miasto: "Салон" },
       { zaglavie: "Nerf battle", chas: "19:00", miasto: "Двора" },
-      { zaglavie: "Специална игра", chas: "19:50", miasto: "Салон" },
-      { zaglavie: "Награждаване", chas: "20:00", miasto: "Салон" },
+      { zaglavie: "Специална игра и награждаване", chas: "20:00", miasto: "Салон" },
     ] satisfies ProgramaRed[],
   },
 
